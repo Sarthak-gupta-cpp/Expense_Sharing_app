@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "267847271346",
+    "project_id": "splittr-3a3e0",
+    "storage_bucket": "splittr-3a3e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:267847271346:android:f0f9cb7d92406abcefdaab",
+        "android_client_info": {
+          "package_name": "com.example.newapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAc09CT8-GuuwlwLDinhJ4-wL8zZ_3ny7M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

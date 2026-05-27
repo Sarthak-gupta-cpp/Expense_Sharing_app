@@ -25,18 +25,26 @@ class _LoginPageState extends State<LoginPage> {
 
     setState(() => _loading = true);
     
-    final user = await _auth.login(username, password);
-    
-    if (!mounted) return;
-    setState(() => _loading = false);
+    try {
+      final user = await _auth.login(username, password);
+      
+      if (!mounted) return;
+      setState(() => _loading = false);
 
-    if (user == null) {
+      if (user == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Invalid username or password')),
+        );
+      } else {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => HomePage(service: widget.service)),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid username or password')),
-      );
-    } else {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => HomePage(service: widget.service)),
+        SnackBar(content: Text('Database error: $e')),
       );
     }
   }
@@ -129,17 +137,25 @@ class _SignupPageState extends State<SignupPage> {
     }
 
     setState(() => _loading = true);
-    final error = await _auth.createAccount(name, username, password);
-    if (!mounted) return;
-    setState(() => _loading = false);
+    try {
+      final error = await _auth.createAccount(name, username, password);
+      if (!mounted) return;
+      setState(() => _loading = false);
 
-    if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
-    } else {
-      // Success
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => HomePage(service: widget.service)),
-        (route) => false,
+      if (error != null) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+      } else {
+        // Success
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => HomePage(service: widget.service)),
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Database error: $e')),
       );
     }
   }
